@@ -2,23 +2,25 @@
 
 namespace App\Filament\Resources\CategorieArticles;
 
-use BackedEnum;
-use Filament\Tables\Table;
-use Filament\Schemas\Schema;
+use App\Filament\Exports\CategorieArticleExporter;
+use App\Filament\Resources\CategorieArticles\Pages\ManageCategorieArticles;
 use App\Models\CategorieArticle;
-use Filament\Actions\EditAction;
-use Filament\Actions\ViewAction;
-use Filament\Resources\Resource;
-use Filament\Actions\DeleteAction;
-use Filament\Support\Icons\Heroicon;
-use Illuminate\Support\Facades\Auth;
+use BackedEnum;
 use Filament\Actions\BulkActionGroup;
-use Filament\Forms\Components\Hidden;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
-use Filament\Tables\Columns\TextColumn;
+use Filament\Actions\EditAction;
+use Filament\Actions\ExportBulkAction;
+use Filament\Actions\ViewAction;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
-use App\Filament\Resources\CategorieArticles\Pages\ManageCategorieArticles;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+use Illuminate\Support\Facades\Auth;
 use UnitEnum;
 
 
@@ -93,9 +95,11 @@ class CategorieArticleResource extends Resource
                 DeleteAction::make(),
             ])
             ->toolbarActions([
-                BulkActionGroup::make([
+                // BulkActionGroup::make([
+                ExportBulkAction::make()
+                    ->exporter(CategorieArticleExporter::class),
                     DeleteBulkAction::make(),
-                ]),
+                // ]),
             ]);
     }
 

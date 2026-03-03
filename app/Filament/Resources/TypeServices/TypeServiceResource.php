@@ -2,23 +2,25 @@
 
 namespace App\Filament\Resources\TypeServices;
 
-use BackedEnum;
-use Filament\Tables\Table;
+use App\Filament\Exports\TypeServiceExporter;
+use App\Filament\Resources\TypeServices\Pages\ManageTypeServices;
 use App\Models\TypeService;
-use Filament\Schemas\Schema;
-use Filament\Actions\EditAction;
-use Filament\Actions\ViewAction;
-use Filament\Resources\Resource;
-use Filament\Actions\DeleteAction;
-use Filament\Support\Icons\Heroicon;
-use Illuminate\Support\Facades\Auth;
+use BackedEnum;
 use Filament\Actions\BulkActionGroup;
-use Filament\Forms\Components\Hidden;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
-use Filament\Tables\Columns\TextColumn;
+use Filament\Actions\EditAction;
+use Filament\Actions\ExportBulkAction;
+use Filament\Actions\ViewAction;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
-use App\Filament\Resources\TypeServices\Pages\ManageTypeServices;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+use Illuminate\Support\Facades\Auth;
 use UnitEnum;
 
 
@@ -87,9 +89,11 @@ class TypeServiceResource extends Resource
                 DeleteAction::make(),
             ])
             ->toolbarActions([
-                BulkActionGroup::make([
+                // BulkActionGroup::make([
+                ExportBulkAction::make()
+                    ->exporter(TypeServiceExporter::class),
                     DeleteBulkAction::make(),
-                ]),
+                // ]),
             ]);
     }
 

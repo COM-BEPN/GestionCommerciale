@@ -2,9 +2,11 @@
 
 namespace App\Filament\Resources\Agences\Tables;
 
+use App\Filament\Exports\AgenceExporter;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ExportBulkAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -57,9 +59,12 @@ class AgencesTable
                 EditAction::make(),
             ])
             ->toolbarActions([
-                BulkActionGroup::make([
+                // BulkActionGroup::make([
+                    ExportBulkAction::make()
+                        ->exporter(AgenceExporter::class),
                     DeleteBulkAction::make(),
-                ]),
+
+                // ]),
             ]);
     }
 }

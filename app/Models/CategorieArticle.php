@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class CategorieArticle extends Model
 {
@@ -15,5 +16,12 @@ class CategorieArticle extends Model
     {
         return $this->belongsTo(\App\Models\User::class);
     }  
+
+        protected static function booted()
+    {
+        static::creating(function ($model) {
+            $model->user_id = Auth::id();
+        });
+    }
     
 }

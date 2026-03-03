@@ -2,24 +2,26 @@
 
 namespace App\Filament\Resources\ConditionCommerciales;
 
-use BackedEnum;
-use Filament\Tables\Table;
-use Filament\Schemas\Schema;
-use Filament\Actions\EditAction;
-use Filament\Actions\ViewAction;
-use Filament\Resources\Resource;
-use Filament\Actions\DeleteAction;
+use App\Filament\Exports\ConditionCommercialeExporter;
+use App\Filament\Resources\ConditionCommerciales\Pages\ManageConditionCommerciales;
 use App\Models\ConditionCommerciale;
-use Filament\Support\Icons\Heroicon;
-use Illuminate\Support\Facades\Auth;
+use BackedEnum;
 use Filament\Actions\BulkActionGroup;
-use Filament\Forms\Components\Hidden;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ExportBulkAction;
+use Filament\Actions\ViewAction;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Textarea;
-use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
-use App\Filament\Resources\ConditionCommerciales\Pages\ManageConditionCommerciales;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+use Illuminate\Support\Facades\Auth;
 use UnitEnum;
 
 class ConditionCommercialeResource extends Resource
@@ -92,9 +94,11 @@ class ConditionCommercialeResource extends Resource
                 DeleteAction::make(),
             ])
             ->toolbarActions([
-                BulkActionGroup::make([
+                // BulkActionGroup::make([
+                    ExportBulkAction::make()
+                    ->exporter(ConditionCommercialeExporter::class),
                     DeleteBulkAction::make(),
-                ]),
+                // ]),
             ]);
     }
 

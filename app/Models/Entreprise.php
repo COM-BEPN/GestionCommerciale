@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class Entreprise extends Model
 {
@@ -24,4 +25,11 @@ class Entreprise extends Model
     {
         return $this->belongsTo(\App\Models\User::class);
     } 
+
+    protected static function booted()
+    {
+        static::creating(function ($model) {
+            $model->user_id = Auth::id();
+        });
+    }
 }

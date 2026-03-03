@@ -2,9 +2,11 @@
 
 namespace App\Filament\Resources\Entreprises\Tables;
 
+use App\Filament\Exports\EntrepriseExporter;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ExportBulkAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
@@ -53,9 +55,12 @@ class EntreprisesTable
                 EditAction::make(),
             ])
             ->toolbarActions([
-                BulkActionGroup::make([
+                // BulkActionGroup::make([
+                ExportBulkAction::make()
+                    ->exporter(EntrepriseExporter::class),
+                    
                     DeleteBulkAction::make(),
-                ]),
+                // ]),
             ]);
     }
 }

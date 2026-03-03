@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class Agence extends Model
 {
@@ -52,10 +53,18 @@ class Agence extends Model
 
     protected static function booted()
 {
+     static::creating(function ($model) {
+            $model->user_id = Auth::id();
+        });
+
     static::created(function ($model) {
+        //  $model->user_id = Auth::id();
+         
         $model->numero = str_pad($model->id, 2, '0', STR_PAD_LEFT);
         $model->saveQuietly(); // évite de redéclencher les events
     });
 }
+
+
 
 }

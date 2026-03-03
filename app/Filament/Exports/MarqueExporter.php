@@ -15,8 +15,12 @@ class MarqueExporter extends Exporter
     public static function getColumns(): array
     {
         return [
-            ExportColumn::make('id')
-                ->label('ID'),
+             ExportColumn::make('nombre')
+                ->state(function (){
+                    static $numero = 1;
+                    return $numero++;
+                })
+                ->label('N°'),
             ExportColumn::make('nom_marque')
                 ->label('MARQUE'),
             ExportColumn::make('user.name')

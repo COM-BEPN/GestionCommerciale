@@ -2,24 +2,26 @@
 
 namespace App\Filament\Resources\TypeClients;
 
-use BackedEnum;
+use App\Filament\Exports\TypeClientExporter;
+use App\Filament\Resources\TypeClients\Pages\ManageTypeClients;
 use App\Models\TypeClient;
-use Filament\Tables\Table;
-use Filament\Schemas\Schema;
-use Filament\Actions\EditAction;
-use Filament\Actions\ViewAction;
-use Filament\Resources\Resource;
-use Filament\Actions\DeleteAction;
-use Filament\Support\Icons\Heroicon;
-use Illuminate\Support\Facades\Auth;
+use BackedEnum;
 use Filament\Actions\BulkActionGroup;
-use Filament\Forms\Components\Hidden;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ExportBulkAction;
+use Filament\Actions\ViewAction;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Textarea;
-use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
 use Filament\Infolists\Components\TextEntry;
-use App\Filament\Resources\TypeClients\Pages\ManageTypeClients;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
+use Illuminate\Support\Facades\Auth;
 use UnitEnum;
 
 
@@ -75,6 +77,10 @@ class TypeClientResource extends Resource
                 TextColumn::make('user.name')
                     ->label('Opéreateur')
                     ->sortable(),
+                TextColumn::make('detail')
+                    ->label('Détail')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -93,9 +99,12 @@ class TypeClientResource extends Resource
                 DeleteAction::make(),
             ])
             ->toolbarActions([
-                BulkActionGroup::make([
+                // BulkActionGroup::make([
+                ExportBulkAction::make()
+                    ->exporter(TypeClientExporter::class),
+                    
                     DeleteBulkAction::make(),
-                ]),
+                // ]),
             ]);
     }
 
