@@ -19,7 +19,7 @@ class VersementsTable
     {
         return $table
 
-                ->defaultSort('created_at', 'desc')
+            ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('created_at')->label('Date Versement')->dateTime('d-m-Y H:i')->sortable(),
                 TextColumn::make('reference')->label('Référence Versement')->searchable()->sortable(),

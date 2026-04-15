@@ -84,7 +84,7 @@ class TransfertAgenceResource extends Resource
 
                 Repeater::make('detailTransfertAgence')
                     ->label("Détails Tranfert Agence")
-                     ->relationship('detailTransfertAgence')
+                    ->relationship('detailTransfertAgence')
                     ->schema([
                         Select::make('article_id')
                             ->label('Article')
@@ -94,7 +94,7 @@ class TransfertAgenceResource extends Resource
                             ->preload()
                             ->columnSpan(2)
                             ->live(onBlur: true)
-                             ->options(function (callable $get) {
+                            ->options(function (callable $get) {
 
                                       
 
@@ -130,7 +130,7 @@ class TransfertAgenceResource extends Resource
                             ->maxValue(fn (callable $get) => $get('stock'))   
                             ->live(onBlur: true),
                     ])
-                     ->columns(4)
+                    ->columns(4)
                     ->createItemButtonLabel('Ajouter un article')
                     ->columnSpanFull(),
             ]);
@@ -157,7 +157,7 @@ class TransfertAgenceResource extends Resource
                 TextEntry::make('agenceReception.nom')
                     ->label('Agence De Réception')
                     ->placeholder('-'),
-                TextEntry::make('userReception.nom')
+                TextEntry::make('userReception.name')
                     ->label('Opérateur Réceptionneur')
                     ->placeholder('-'),
                 TextEntry::make('entreprise.nom')

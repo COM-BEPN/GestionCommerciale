@@ -2,11 +2,13 @@
 
 namespace App\Filament\Resources\StockAgences\Tables;
 
+use App\Models\Agence;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class StockAgencesTable
@@ -43,8 +45,7 @@ class StockAgencesTable
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('agence.nom')
                     ->label('Agence')
-                    ->sortable()
-                     ->toggleable(isToggledHiddenByDefault: true),
+                    ->sortable(),
                 TextColumn::make('stock')
                      ->numeric()
                      ->sortable()
@@ -71,7 +72,26 @@ class StockAgencesTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                SelectFilter::make('agence_id')
+                   ->options(fn (): array => Agence::query()->pluck('nom', 'id')->all())
+                   ->multiple()
+                   ->label('Agence'),
+                 SelectFilter::make('marque')
+                   ->relationship('article.marque', 'nom_marque')
+                   ->multiple()
+                   ->label('Marque'),
+                 SelectFilter::make('categorie')
+                   ->relationship('article.categorieArticle', 'nom_categorie')
+                   ->multiple()
+                   ->label('Catégorie'),
+                 SelectFilter::make('couleur')
+                   ->relationship('article.couleur', 'nom')
+                   ->multiple()
+                   ->label('Couleur'),
+                SelectFilter::make('taille')
+                   ->relationship('article.taille', 'taille')
+                   ->multiple()
+                   ->label('Taille'),
             ])
             ->recordActions([
                 ViewAction::make(),

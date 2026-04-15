@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\DistributionAgences\Schemas;
 
-use Filament\Schemas\Schema;
 use Filament\Infolists\Components\IconEntry;
-use Filament\Infolists\Components\TextEntry;
 use Filament\Infolists\Components\RepeatableEntry;
+use Filament\Infolists\Components\RepeatableEntry\TableColumn;
+use Filament\Infolists\Components\TextEntry;
+use Filament\Schemas\Schema;
 
 class DistributionAgenceInfolist
 {
@@ -21,6 +22,14 @@ class DistributionAgenceInfolist
 
                 RepeatableEntry::make('detailDistribution')
                     ->label("Détails Distribution Agence")
+                     ->table([
+                            TableColumn::make('REFERENCE'),
+                            TableColumn::make('ARTICLE'),
+                            TableColumn::make('CATEGORIE'),
+                            TableColumn::make('MARQUE'),
+                            TableColumn::make('PRIX'),
+                            TableColumn::make('QTE'),
+                        ])
                     ->schema([
                         TextEntry::make('article.reference')->label('Référence'),
                         TextEntry::make('article.nom')->label('Article'),
